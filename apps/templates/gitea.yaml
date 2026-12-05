@@ -45,6 +45,16 @@ spec:
                   - name: istio-public
                     namespace: istio-system
                     sectionName: https
+              tcpRoute:
+                enabled: true
+                rules:
+                  - backendRefs:
+                      - name: gitea-ssh
+                        port: 22
+                parentRefs:
+                  - name: istio-public
+                    namespace: istio-system
+                    sectionName: git-ssh
         k8s-backup:
           prepareBackupScript: |
             with ctx.backup.shutdown_deployment("gitea"):

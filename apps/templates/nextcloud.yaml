@@ -87,7 +87,7 @@ spec:
                 namespace: istio-system
                 sectionName: http
             hostnames:
-              - cloud.felix-prasse.de
+              - cloud.internal.home.arpa
           nextcloud:
             host: cloud.internal.home.arpa
         postgres:

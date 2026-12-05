@@ -42,9 +42,6 @@ gitea:
     create: false
     claimName: gitea-shared-storage2
 
-  service:
-    ssh:
-      type: LoadBalancer
   gitea:
     admin:
       existingSecret: gitea-admin-secret

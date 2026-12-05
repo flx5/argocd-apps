@@ -80,9 +80,14 @@ spec:
     helm:
       valuesObject:
         nextcloud:
-          ingress:
+          httpRoute:
             enabled: true
-            className: traefik-internal
+            parentRefs:
+              - name: istio-internal
+                namespace: istio-system
+                sectionName: http
+            hostnames:
+              - cloud.felix-prasse.de
           nextcloud:
             host: cloud.internal.home.arpa
         postgres:

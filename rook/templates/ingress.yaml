@@ -1,18 +1,15 @@
-apiVersion: networking.k8s.io/v1
-kind: Ingress
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
 metadata:
   name: rook-ceph-mgr-dashboard
   namespace: rook-ceph
 spec:
-  ingressClassName: "traefik-internal"
+  parentRefs:
+    - name: istio-internal
+      namespace: istio-system
+      sectionName: http
+  hostnames: ["rook.home.arpa"]
   rules:
-    - host: rook.home.arpa
-      http:
-        paths:
-          - path: /
-            pathType: Prefix
-            backend:
-              service:
-                name: rook-ceph-mgr-dashboard
-                port:
-                  name: http-dashboard
+    - backendRefs:
+        - name: rook-ceph-mgr-dashboard
+          port: 8080

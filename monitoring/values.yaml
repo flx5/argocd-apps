@@ -71,12 +71,14 @@ kube-prometheus-stack:
         user: $__file{/etc/secrets/postgres/user}
         password: $__file{/etc/secrets/postgres/password}
 
-    ingress:
-      enabled: true
-      ingressClassName: traefik-internal
-      hosts:
-      - monitoring.home.arpa
-      path: /
+    route:
+      main:
+        enabled: true
+        parentRefs:
+          - name: istio-internal
+            namespace: istio-system
+            sectionName: http
+        hostnames: ["monitoring.home.arpa"]
 
     persistence:
       type: pvc

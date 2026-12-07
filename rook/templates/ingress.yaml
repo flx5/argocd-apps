@@ -5,11 +5,20 @@ metadata:
   namespace: rook-ceph
 spec:
   parentRefs:
-    - name: istio-internal
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: istio-internal
       namespace: istio-system
       sectionName: http
   hostnames: ["rook.home.arpa"]
   rules:
     - backendRefs:
-        - name: rook-ceph-mgr-dashboard
+        - group: ''
+          kind: Service
+          name: rook-ceph-mgr-dashboard
           port: 8080
+          weight: 1
+      matches:
+        - path:
+            type: PathPrefix
+            value: /

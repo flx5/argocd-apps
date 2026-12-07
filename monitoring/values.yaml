@@ -75,7 +75,9 @@ kube-prometheus-stack:
       main:
         enabled: true
         parentRefs:
-          - name: istio-internal
+          - group: gateway.networking.k8s.io
+            kind: Gateway
+            name: istio-internal
             namespace: istio-system
             sectionName: http
         hostnames: ["monitoring.home.arpa"]

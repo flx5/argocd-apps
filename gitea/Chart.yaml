@@ -30,5 +30,5 @@ dependencies:
     version: 0.1.30
     repository: https://www.felix-prasse.de/k8s-backup/
   - name: valkey
-    version: 0.12.1
+    version: 1.1.1
     repository: https://valkey.io/valkey-helm/

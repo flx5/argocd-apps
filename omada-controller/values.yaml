@@ -13,8 +13,8 @@ omada-controller-helm:
     # Mongo DB 8 requires AVX
     feature.node.kubernetes.io/cpu-cpuid.AVX: "true"
   startupProbe:
-    failureThreshold: 60
-    periodSeconds: 60
+    failureThreshold: 120
+    periodSeconds: 120
   persistence:
     data:
 
